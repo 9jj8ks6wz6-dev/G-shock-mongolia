@@ -1,0 +1,491 @@
+index.html
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-Shock Mongolia — Бат бэх тоолуурын цаг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111217;
+    --panel:#1a1b21;
+    --panel-2:#202129;
+    --line:#2c2e37;
+    --text:#eceae2;
+    --muted:#8b8d97;
+    --yellow:#f5c400;
+    --red:#ff3b30;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Chakra Petch', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+
+  /* ===== Impact ring texture ===== */
+  .ring-bg{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 82% 18%, rgba(245,196,0,0.10) 0%, transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(255,59,48,0.08) 0%, transparent 40%);
+    pointer-events:none;
+  }
+
+  /* ===== Top bar ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(17,18,23,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:1.15rem;
+    letter-spacing:0.02em; display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:10px; height:10px; background:var(--yellow); border-radius:2px; transform:rotate(45deg);}
+  nav{display:flex; gap:28px; font-size:0.92rem; color:var(--muted);}
+  nav a:hover{color:var(--text);}
+  .cta-small{
+    font-family:var(--mono); font-weight:700; font-size:0.82rem;
+    background:var(--yellow); color:#141414; padding:10px 18px;
+    border-radius:3px; letter-spacing:0.02em;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.2);
+  }
+  .cta-small:hover{filter:brightness(1.08);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:9vh 6vw 8vh;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:4vw;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono); color:var(--yellow); font-size:0.8rem;
+    letter-spacing:0.14em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--yellow);}
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 4.1rem);
+    line-height:1.03; letter-spacing:-0.01em; margin-bottom:22px;
+  }
+  h1 span{color:var(--yellow);}
+  .hero p.lead{
+    color:var(--muted); font-size:1.08rem; max-width:46ch; margin-bottom:34px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    font-family:var(--mono); font-weight:700; font-size:0.9rem;
+    background:var(--yellow); color:#141414; padding:15px 26px;
+    border-radius:3px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{
+    font-family:var(--mono); font-weight:600; font-size:0.9rem;
+    border:1px solid var(--line); color:var(--text); padding:15px 26px;
+    border-radius:3px;
+  }
+  .btn-ghost:hover{border-color:var(--muted);}
+  .spec-strip{
+    display:flex; gap:26px; margin-top:46px; flex-wrap:wrap;
+  }
+  .spec-strip div{font-family:var(--mono); font-size:0.75rem; color:var(--muted);}
+  .spec-strip b{display:block; color:var(--text); font-size:1rem; font-family:var(--display); margin-bottom:2px;}
+
+  .hero-watch{position:relative; display:flex; align-items:center; justify-content:center;}
+  .hero-watch svg{width:100%; max-width:360px; filter:drop-shadow(0 30px 60px rgba(0,0,0,0.55));}
+
+  /* ===== Section shell ===== */
+  section{padding:9vh 6vw;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:20px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding-bottom:22px;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:700; font-size:clamp(1.6rem,3vw,2.2rem);
+  }
+  .section-head p{color:var(--muted); max-width:40ch; font-size:0.95rem;}
+
+  /* ===== Product grid ===== */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:22px;
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:26px; display:flex; flex-direction:column; gap:16px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--accent, var(--yellow)); transform:translateY(-3px);}
+  .card-watch{
+    background:var(--panel-2); border-radius:6px; padding:26px 10px;
+    display:flex; align-items:center; justify-content:center; min-height:170px;
+  }
+  .card-watch svg{width:120px;}
+  .card-tag{
+    font-family:var(--mono); font-size:0.7rem; color:var(--accent, var(--yellow));
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .card h3{font-family:var(--display); font-size:1.2rem; font-weight:600;}
+  .card p.desc{color:var(--muted); font-size:0.87rem;}
+  .price-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:auto; padding-top:14px; border-top:1px dashed var(--line);
+  }
+  .lcd-price{
+    font-family:var(--mono); font-weight:700; font-size:1.2rem; color:var(--accent, var(--yellow));
+    background:#0b0c10; padding:6px 10px; border-radius:3px; letter-spacing:0.02em;
+  }
+  .order-btn{
+    font-family:var(--mono); font-size:0.78rem; font-weight:700;
+    border:1px solid var(--accent, var(--yellow)); color:var(--accent, var(--yellow));
+    padding:9px 14px; border-radius:3px; white-space:nowrap;
+  }
+  .order-btn:hover{background:var(--accent, var(--yellow)); color:#141414;}
+
+  /* ===== Why us ===== */
+  .why-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  }
+  .why-item{background:var(--panel); padding:30px 26px;}
+  .why-item .num{font-family:var(--mono); color:var(--yellow); font-size:0.8rem; margin-bottom:14px; display:block;}
+  .why-item h4{font-family:var(--display); font-size:1.05rem; margin-bottom:8px;}
+  .why-item p{color:var(--muted); font-size:0.88rem;}
+
+  /* ===== Order / contact ===== */
+  .order-cta{
+    background:linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line); border-radius:10px;
+    padding:6vh 6vw; text-align:center; position:relative; overflow:hidden;
+  }
+  .order-cta h2{font-family:var(--display); font-size:clamp(1.6rem,3.4vw,2.4rem); margin-bottom:14px;}
+  .order-cta p{color:var(--muted); max-width:50ch; margin:0 auto 30px;}
+  .order-steps{
+    display:flex; justify-content:center; gap:34px; margin-top:40px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:0.82rem; color:var(--muted);
+  }
+  .order-steps div{max-width:180px;}
+  .order-steps b{display:block; color:var(--yellow); font-size:1.4rem; margin-bottom:8px;}
+
+  footer{
+    padding:5vh 6vw; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px; color:var(--muted); font-size:0.85rem;
+  }
+  footer .logo{font-size:1rem;}
+
+  /* ===== Order modal ===== */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(8,8,10,0.78);
+    display:none; align-items:center; justify-content:center;
+    z-index:200; padding:20px; backdrop-filter:blur(4px);
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    max-width:420px; width:100%; padding:30px; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px; background:none; border:none;
+    color:var(--muted); font-size:1.3rem; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal-eyebrow{font-family:var(--mono); color:var(--yellow); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;}
+  .modal-box h3{font-family:var(--display); font-size:1.3rem; margin-bottom:4px;}
+  .modal-box .modal-price{font-family:var(--mono); color:var(--yellow); font-size:1.1rem; margin-bottom:22px; display:block;}
+  .bank-panel{
+    background:#0b0c10; border:1px dashed var(--line); border-radius:6px;
+    padding:20px; margin-bottom:20px;
+  }
+  .bank-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0;}
+  .bank-row + .bank-row{border-top:1px solid var(--line);}
+  .bank-row .label{color:var(--muted); font-size:0.8rem; font-family:var(--mono);}
+  .bank-row .value{font-family:var(--mono); font-weight:700; font-size:0.95rem;}
+  .copy-btn{
+    font-family:var(--mono); font-size:0.72rem; font-weight:700;
+    background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    padding:6px 10px; border-radius:3px; cursor:pointer;
+  }
+  .copy-btn:hover{border-color:var(--yellow); color:var(--yellow);}
+  .modal-note{color:var(--muted); font-size:0.85rem; line-height:1.6; margin-bottom:20px;}
+  .modal-note b{color:var(--text);}
+  .modal-box .btn-primary{width:100%; justify-content:center; font-size:0.85rem;}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:6vh;}
+    .hero-watch{order:-1; margin-bottom:20px;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="dot"></span>G-SHOCK MONGOLIA</div>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#why">Яагаад бид</a>
+    <a href="#order">Захиалга</a>
+  </nav>
+  <a class="cta-small" href="#order">ЗАХИАЛАХ →</a>
+</header>
+
+<section class="hero">
+  <div class="ring-bg"></div>
+  <div>
+    <div class="eyebrow">Цохилтод тэсвэртэй · 2026 коллекц</div>
+    <h1>Хугарахгүй.<br>Живэхгүй.<br><span>Зогсохгүй.</span></h1>
+    <p class="lead">Facebook дээр таны итгэдэг G-Shock загварын тоолуурын цагнууд — одоо нэг дор, бүх загвар, бүх үнэ нэг хуудсанд. Сонгоод шууд Messenger-ээр захиал.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#catalog">Каталог үзэх ↓</a>
+      <a class="btn-ghost" href="https://m.me/61591330301933" target="_blank" rel="noopener">Messenger-ээр бичих</a>
+    </div>
+    <div class="spec-strip">
+      <div><b>20 ATM</b>усны дархлаа</div>
+      <div><b>10 жил</b>батарейны нөөц*</div>
+      <div><b>100%</b>шинэ, бэлэн барааны</div>
+    </div>
+  </div>
+  <div class="hero-watch">
+    <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <rect x="70" y="4" width="60" height="26" rx="4" fill="#26272f"/>
+      <rect x="70" y="190" width="60" height="26" rx="4" fill="#26272f"/>
+      <rect x="26" y="40" width="148" height="140" rx="20" fill="#1b1c22" stroke="#33343d" stroke-width="2"/>
+      <rect x="42" y="56" width="116" height="108" rx="10" fill="#0b0c10"/>
+      <text x="100" y="98" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700" fill="#f5c400">12:04</text>
+      <text x="100" y="122" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#8b8d97">MON 18 AUG</text>
+      <rect x="52" y="132" width="96" height="18" rx="3" fill="#161821"/>
+      <text x="100" y="145" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#ff3b30">SHOCK RESIST</text>
+      <rect x="8" y="76" width="16" height="30" rx="3" fill="#26272f"/>
+      <rect x="176" y="76" width="16" height="30" rx="3" fill="#26272f"/>
+      <rect x="8" y="120" width="16" height="30" rx="3" fill="#26272f"/>
+      <rect x="176" y="120" width="16" height="30" rx="3" fill="#26272f"/>
+    </svg>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="section-head">
+    <div>
+      <h2>Одоогийн каталог</h2>
+      <p>Загвар бүрийг Messenger дээрх бодит зурагтай харьцуулан үзэж болно — доорх товчоор шууд асуугаарай.</p>
+    </div>
+    <span style="font-family:var(--mono); color:var(--muted); font-size:0.8rem;">6 загвар боломжтой</span>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" style="--accent:#f5c400">
+      <div class="card-watch" style="padding:0; overflow:hidden;">
+        <img src="gm-gold.png" alt="G-Shock MTG Gold Skeleton" style="width:100%; height:170px; object-fit:cover; border-radius:6px;">
+      </div>
+      <span class="card-tag">Limited Gold Series</span>
+      <h3>MTG Gold Skeleton</h3>
+      <p class="desc">Алтадмал бүрхүүлтэй, дотор механизм харагддаг тансаг загвар. Ганц ширхэг үлдсэн.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮890,000</span>
+        <button class="order-btn" onclick="openOrder('MTG Gold Skeleton', '₮890,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:#f5c400">
+      <div class="card-watch">
+        <svg viewBox="0 0 120 140"><rect x="20" y="18" width="80" height="100" rx="14" fill="#0b0c10" stroke="#f5c400" stroke-width="3"/><rect x="34" y="40" width="52" height="40" rx="4" fill="#161821"/><text x="60" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" fill="#f5c400">08:15</text></svg>
+      </div>
+      <span class="card-tag">Classic Series</span>
+      <h3>DW-5600 Original</h3>
+      <p class="desc">Хамгийн анхны, хамгийн эрэлттэй хэлбэр. Өдөр тутмын хэрэглээнд тохиромжтой, хөнгөн.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮145,000</span>
+        <button class="order-btn" onclick="openOrder('DW-5600 Original', '₮145,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:#ff3b30">
+      <div class="card-watch">
+        <svg viewBox="0 0 120 140"><rect x="20" y="18" width="80" height="100" rx="14" fill="#0b0c10" stroke="#ff3b30" stroke-width="3"/><rect x="34" y="40" width="52" height="40" rx="4" fill="#161821"/><text x="60" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" fill="#ff3b30">14:32</text></svg>
+      </div>
+      <span class="card-tag">Mudmaster</span>
+      <h3>GG-1000 Trail</h3>
+      <p class="desc">Шороо, чийг, доргилтод тэсвэртэй загвар. Гадаа ажил, аялалд зориулсан бат бэх бүтэц.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮310,000</span>
+        <button class="order-btn" onclick="openOrder('GG-1000 Trail', '₮310,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:#3fd0ff">
+      <div class="card-watch">
+        <svg viewBox="0 0 120 140"><rect x="20" y="18" width="80" height="100" rx="14" fill="#0b0c10" stroke="#3fd0ff" stroke-width="3"/><rect x="34" y="40" width="52" height="40" rx="4" fill="#161821"/><text x="60" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" fill="#3fd0ff">21:07</text></svg>
+      </div>
+      <span class="card-tag">G-Squad</span>
+      <h3>GBD-100 Sport</h3>
+      <p class="desc">Дасгал хийдэг хүмүүст зориулсан хөнгөн, амьсгалдаг бүсэлхэвч бүхий загвар.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮265,000</span>
+        <button class="order-btn" onclick="openOrder('GBD-100 Sport', '₮265,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:#c084fc">
+      <div class="card-watch">
+        <svg viewBox="0 0 120 140"><rect x="20" y="18" width="80" height="100" rx="14" fill="#0b0c10" stroke="#c084fc" stroke-width="3"/><rect x="34" y="40" width="52" height="40" rx="4" fill="#161821"/><text x="60" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" fill="#c084fc">03:58</text></svg>
+      </div>
+      <span class="card-tag">Metal Covered</span>
+      <h3>GM-6900 Steel</h3>
+      <p class="desc">Ган хийцтэй, гялгар давхарга бүхий загвар — өдрийн болон оройн хэрэглээнд аль алинд нь.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮355,000</span>
+        <button class="order-btn" onclick="openOrder('GM-6900 Steel', '₮355,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:#7bff6b">
+      <div class="card-watch">
+        <svg viewBox="0 0 120 140"><rect x="20" y="18" width="80" height="100" rx="14" fill="#0b0c10" stroke="#7bff6b" stroke-width="3"/><rect x="34" y="40" width="52" height="40" rx="4" fill="#161821"/><text x="60" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" fill="#7bff6b">17:44</text></svg>
+      </div>
+      <span class="card-tag">Solar Series</span>
+      <h3>AWG-M100 Solar</h3>
+      <p class="desc">Нар цэнэглэдэг систем, батарей солих шаардлагагүй, урт хугацааны хэрэглээнд зориулсан.</p>
+      <div class="price-row">
+        <span class="lcd-price">₮298,000</span>
+        <button class="order-btn" onclick="openOrder('AWG-M100 Solar', '₮298,000')">ЗАХИАЛАХ</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-head">
+    <div>
+      <h2>Яагаад биднээс авах вэ</h2>
+      <p>Facebook дээр олон удаа захиалга авч, найдвартай ажилласан туршлагатай.</p>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="num">01</span>
+      <h4>Бэлэн байгаа бараа</h4>
+      <p>Каталогт байгаа бүх загвар агуулахад бэлэн, урьдчилж захиалах шаардлагагүй.</p>
+    </div>
+    <div class="why-item">
+      <span class="num">02</span>
+      <h4>Хотод үнэгүй хүргэлт</h4>
+      <p>Улаанбаатар хотын дотор захиалгыг үнэгүй хүргэж өгнө, орон нутагт нэмэлт тооцоотой.</p>
+    </div>
+    <div class="why-item">
+      <span class="num">03</span>
+      <h4>Шууд харилцах боломж</h4>
+      <p>Асуулт, барааны бодит зураг, видео бүгдийг Messenger дээр шууд харуулна.</p>
+    </div>
+    <div class="why-item">
+      <span class="num">04</span>
+      <h4>Баталгаат чанар</h4>
+      <p>Худалдан авсны дараа гарсан үйлдвэрийн согогийг сольж, засварлаж өгнө.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="order-cta">
+    <div class="ring-bg"></div>
+    <h2>Загвараа сонгоод, шууд шилжүүлэг хий</h2>
+    <p>Каталог дахь "ЗАХИАЛАХ" товчийг дарахад дансны дугаар гарч ирнэ. Шилжүүлсний дараа баримтаа Messenger-ээр илгээгээрэй.</p>
+    <a class="btn-primary" href="#catalog" style="font-size:1rem; padding:18px 34px;">КАТАЛОГ РУУ БУЦАХ ↑</a>
+    <div class="order-steps">
+      <div><b>1</b>Каталогоос загвараа сонгоод "ЗАХИАЛАХ" товч дарна</div>
+      <div><b>2</b>Гарч ирсэн Хаан банкны дансанд шилжүүлнэ</div>
+      <div><b>3</b>Баримтаа Messenger-ээр илгээхэд 7 хоногт хүргэнэ</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span class="dot"></span>G-SHOCK MONGOLIA</div>
+  <div>Захиалга: <a href="https://m.me/61591330301933" target="_blank" rel="noopener" style="color:var(--yellow)">Messenger дээр бичих</a></div>
+  <div>© 2026 · Бүх загвар зурагт харуулсан загвар нь ойролцоо жишээ бөгөөд бодит бараа Messenger дээр хэлэлцэнэ</div>
+</footer>
+
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOrder()">✕</button>
+    <div class="modal-eyebrow">Сонгосон загвар</div>
+    <h3 id="modalWatchName">—</h3>
+    <span class="modal-price" id="modalWatchPrice">—</span>
+
+    <div class="bank-panel">
+      <div class="bank-row">
+        <span class="label">БАНК</span>
+        <span class="value">Хаан банк</span>
+      </div>
+      <div class="bank-row">
+        <span class="label">ДАНСНЫ №</span>
+        <span class="value" id="modalAccNum">5920407843</span>
+      </div>
+      <div class="bank-row">
+        <span class="label">ХҮЛЭЭН АВАГЧ</span>
+        <span class="value">Sansarchuluun.S</span>
+      </div>
+      <div class="bank-row" style="border-top:1px solid var(--line); padding-top:14px; margin-top:6px;">
+        <button class="copy-btn" onclick="copyAccount()" id="copyBtn">ДАНСНЫ ДУГААР ХУУЛАХ</button>
+      </div>
+    </div>
+
+    <p class="modal-note">
+      Дээрх дугаарт үнийн дүнг шилжүүлээд, гүйлгээний утга дээр <b>өөрийн нэр, утасны дугаар</b>-аа бичнэ үү.
+      Төлбөр баталгаажсаны дараа захиалга <b>7 хоногийн дотор</b> хүргэгдэнэ.
+    </p>
+
+    <a class="btn-primary" href="https://m.me/61591330301933" target="_blank" rel="noopener">Гүйлгээний баримт илгээх (Messenger)</a>
+  </div>
+</div>
+
+<script>
+function openOrder(name, price){
+  document.getElementById('modalWatchName').textContent = name;
+  document.getElementById('modalWatchPrice').textContent = price;
+  document.getElementById('orderModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeOrder(){
+  document.getElementById('orderModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('orderModal').addEventListener('click', function(e){
+  if(e.target === this) closeOrder();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeOrder();
+});
+function copyAccount(){
+  const num = document.getElementById('modalAccNum').textContent;
+  navigator.clipboard.writeText(num).then(function(){
+    const btn = document.getElementById('copyBtn');
+    const original = btn.textContent;
+    btn.textContent = 'ХУУЛАГДЛАА ✓';
+    setTimeout(function(){ btn.textContent = original; }, 1800);
+  });
+}
+</script>
+
+</body>
+</html>
+fonts.googleapis.com
